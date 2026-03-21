@@ -1,0 +1,120 @@
+sudo systemctl enable ssh && sudo systemctl start ssh && sudo systemctl status ssh
+ssh-keygen -t ed25519 -f C:\Users\$USER\.ssh\$KeyName -C "$KeyName”
+type $env:USERPROFILE\.ssh\$KeyName.pub | ssh $USER@192.168.1.25 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && chmod 700 ~/.ssh"
+
+`ssh -i $env:USERPROFILE\.ssh\kali kali@192.168.1.25
+ssh-keygen -t ed25519 -f ~/.ssh/$KeyName -C "$KeyName" -N ""
+cat ~/.ssh/$KeyName.pub >> /home/$User/.ssh/authorized_keys #Move to user authorized_keys file on jumpbox
+
+
+8. ssh -i $env:USERPROFILE\.ssh\kali kali@192.168.1.25
+9. ssh -i ~/.ssh/$KeyName $USER@pa-offsec.ddns.net -p 65444
+10. ssh -i ~/.ssh/$KeyName -L 10000:localhost:10000 $User@$DDNS-NAME -p 58722
+*#Without this the tunnel  (#15 below) will fail*
+11. tmux -S /opt/engagements/shared.sock attach -t shared
+
+12. ssh -i $env:USERPROFILE\.ssh\$KeyName $USER@192.168.1.25
+13. # Confirm port 10000 listener on Kali VM
+14. netstat -natp 10000 #look for 127.0.0.1:10000
+exit
+
+16. # Create tunnel to Windows host, keep open!
+17. ssh -L 10000:localhost:10000 kali@192.168.1.25 #don’t close
+
+18. # Confirm port 10000 listener on Windows
+19. netstat -nato | grep 10000 #Port 10000 must be present
+
+#Rev $SHELL when not using socat
+`socat file:tty,raw,echo=0 openssl-listen:57672,cert=server.pem,verify=0
+python -c 'import pty; pty.spawn("/bin/bash")'
+
+echo $TERM
+export TERM=xterm-256color
+echo $TERM
+echo $SHELL
+export SHELL=/bin/bash
+echo $SHELL
+stty rows 43 columns 116
+/bin/bash
+
+#Rev $SHELL when using socat
+`socat file:tty,raw,echo=0 openssl-listen:57672,cert=server.pem,verify=0
+/usr/bin/zsh
+tput lines && tput cols
+stty rows $LINES columns $COLS
+
+#dropbox call home with cronjob
+`socat file:`tty`,raw,echo=0 openssl-listen:57672,cert=server.pem,verify=0
+#jumpbox-failback
+#use 443
+/tmp/crontab.kUYMUG/crontab
+socat file:`tty` ,raw,echo= openssl-listen:443,cert=server.pem,verify=0
+
+
+#Upgrade Shell aka stabilize shell when using nc/netcat
+stty raw -echo; fg
+export TERM=xterm-256color
+echo $TERM
+echo $SHELL
+/usr/bin/zsh
+tput lines && tput cols
+
+ssh-keygen -t rsa -b 4096 -f C:\Users\$USER\.ssh\pa-offsec -C "$DDNS-NAME"
+ # save ssh key passphrase to bitwarden
+ # give Senior the public key @  c:\users\$USER\.ssh\pa-offsec.pub
+ssh -i $env:USERPROFILE\.ssh\pa-offsec $USER@$DDNS-NAME -p 65444
+  <ssh key passphrase>
+  # now change mikael default password to another
+  passwd
+  #so i made the passphrase and mikael user password the same
+  <password>
+  tmux -S /opt/pentest/shared.sock attach -t shared
+  cd /opt/pentest
+  tput lines && tput cols
+  #46 x 156
+ 
+  tmux -S /opt/pentest/shared.sock attach -t shared
+
+
+#temporarily allow passwd for file transfers
+#not best practice but can work in a pinch
+sudo nano /etc/ssh/sshd_config
+## To disable tunneled clear text passwords, change to "no" here!
+PasswordAuthentication no # change to yes temporarily
+
+sudo nano /etc/ssh/sshd_config.d/50-cloud-init.conf
+PasswordAuthentication no # change to yes
+sudo systemctl restart ssh.service
+
+#scp dropbox to jumpbox
+# download directory from jumpbox to local pc \
+`scp -r -i $env:USERPROFILE\.ssh\$KeyName -P 65444 $USER@$DDNS-NAME:/opt/pentest/<dir-name> $env:USERPROFILE\Downloads\<dir-name>
+
+#`scp $USER@192.168.1.25:/home/kali/.ssh/$KeyName "C:\Users\$USER\"
+
+#re-disable password authentication
+sudo nano /etc/ssh/sshd_config
+#To disable tunneled clear text passwords, change to "no" here!
+PasswordAuthentication no # change BACK TO NO
+
+sudo nano /etc/ssh/sshd_config.d/50-cloud-init.conf
+PasswordAuthentication no # change BACK TO NO
+sudo systemctl restart ssh.service
+
+
+#rdp through ssh proxy tunnel
+`ssh –R 8000:10.10.8.168:3389 gadoof@$DDNS-NAME –p 58722
+`ssh -i $env:USERPROFILE\.ssh\$KeyName $USER@192.168.1.25
+`sudo nano /etc/proxychains4.conf
+`sudo proxychains4 **remmina** vnc://192.168.1.96:5900
+
+#proxy Windows firefox through blue jumpbox
+#ctrl b + d = detach
+#exit = drop out of ssh
+#up on arrow key
+#add -L alongside crypt key
+ssh -L 10000:localhost:10000 $USER@192.168.1.27
+
+#now jump from windows to kali to jumpbox
+ssh into kali vm then run
+ssh -i ~/.ssh/$KeyName -L 10000:localhost:10000 $USER@$DDNS-NAME -p 58722
